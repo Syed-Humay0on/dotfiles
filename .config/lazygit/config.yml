@@ -20,6 +20,6 @@ gui:
       - "#cdd6f4"
     searchingActiveBorderColor:
       - "#f9e2af"
-  # The 'authorColors' property is now also nested directly under 'gui'
-  authorColors:
-    "*": "#b4befe"
+    # The 'authorColors' property is now also nested directly under 'gui'
+    authorColors:
+      "*": "#b4befe"

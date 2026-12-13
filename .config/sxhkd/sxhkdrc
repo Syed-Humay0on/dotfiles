@@ -21,11 +21,11 @@ super + shift + n
 XF86MonBrightness{Up,Down}  
     brightnessctl s 9600{+,-}  
 XF86AudioRaiseVolume
-    pactl set-sink-volume 0 +5%
+    pactl set-sink-volume @DEFAULT_SINK@ +5%
 XF86AudioLowerVolume
-    pactl set-sink-volume 0 -5%
+    pactl set-sink-volume @DEFAULT_SINK@ -5%
 XF86AudioMute
-    pactl set-sink-mute 0 toggle
+    pactl set-sink-mute @DEFAULT_SINK@ toggle
 
 # -----[Tabs (Tabbed)]-----
 # Add current window to tabbed window
