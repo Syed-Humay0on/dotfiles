@@ -15,15 +15,22 @@ mute=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
 # 2. Check for Connected Bluetooth Audio Device
 bt_mac=$(bluetoothctl devices Connected | awk '{print $2}' | head -n 1)
 
+# 3. Check Active Port on Default Sink for Wired Plugs
+default_sink=$(pactl get-default-sink 2>/dev/null || pactl info | awk -F': ' '/Default Sink:/ {print $2}')
+active_port=$(pactl list sinks | awk -v sink="$default_sink" '
+    $0 ~ "Name: " sink { found=1 }
+    found && /Active Port:/ { print tolower($0); exit }
+')
+
 if [ -n "$bt_mac" ]; then
-    # Headphone connected
+    # Bluetooth Headphone connected
     if [ "$mute" == "yes" ]; then
         vol_str="%{F$disabled}󰟎 muted%{F-}"
     else
         vol_str="%{F$primary}%{F-} $vol%"
     fi
 
-    # 3. Fetch Bluetooth Battery Percentage
+    # 4. Fetch Bluetooth Battery Percentage
     # Try bluetoothctl first, fallback to upower if empty
     bat=$(bluetoothctl info "$bt_mac" | grep -Po 'Battery Percentage:.*\(\K\d+(?=\))')
     if [ -z "$bat" ]; then
@@ -48,6 +55,13 @@ if [ -n "$bt_mac" ]; then
     else
         # Connected, but headphone doesn't report battery
         echo "$vol_str"
+    fi
+elif [[ "$active_port" == *"headphone"* || "$active_port" == *"headset"* ]]; then
+    # Wired Earphones / Headphones connected (no battery gauge)
+    if [ "$mute" == "yes" ]; then
+        echo "%{F$disabled}󰟎 muted%{F-}"
+    else
+        echo "%{F$primary}%{F-} $vol%"
     fi
 else
     # Laptop Speakers (Default behavior)
