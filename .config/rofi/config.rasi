@@ -1,9 +1,10 @@
-//@theme "/usr/share/rofi/themes/Arc-Dark.rasi"
-@theme "~/.config/rofi/catppuccin-mocha.rasi"
- configuration{
-// 	show-icon: true;
-terminal: "kitty";
-
-// 	icon-theme: "Adwaita";
-// 	mode: "drun";
+configuration {
+    terminal: "kitty";
+    show-icons: true;
+    icon-theme: "Nordzy-catppuccin-mocha-mauve";
+    font: "FiraCode Nerd Font 11";
+    lines: 10;
+    location: 0;
 }
+
+@theme "~/.config/rofi/catppuccin-mocha.rasi"

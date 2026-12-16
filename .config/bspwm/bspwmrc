@@ -1,5 +1,5 @@
 #! /bin/sh
-
+export TERMINAL=kitty
 export DISPLAY=:0
 # -----[Autostart Applications]-----
 # pgrep -x sxhkd > /dev/null || sxhkd &

@@ -47,7 +47,7 @@ super + shift + Return
     thunar ~/
 # Launch program
 super + d
-	env PATH=$PATH EDITOR=/usr/bin/nvim rofi -show drun -terminal kitty
+    env TERMINAL=kitty EDITOR=/usr/bin/nvim rofi -show drun -terminal kitty
 	# -theme-str 'configuration { show-icons: true; icon-theme: "Adwaita";}'
 # Launch Emoji Picker
 super + e
